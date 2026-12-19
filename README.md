@@ -13,6 +13,13 @@ npm start
 Then open http://localhost:3000. No dependencies to install (Node >= 18 only).
 Tests: `npm test`.
 
+**Live link:** the dashboard is also published via GitHub Pages (Settings →
+Pages → deploy from the `main` branch, `/docs` folder). The `docs/` folder is
+a static build of the same page: `docs/api-shim.js` intercepts the
+`/api/*` fetches and computes the identical responses in the browser from
+the bundled dataset, reusing the same `lib/` logic — so filters work with no
+server running. `npm start` remains the one-command local/API version.
+
 ## What it shows
 
 - **Needs attention first:** any service worsening on error rate or latency
