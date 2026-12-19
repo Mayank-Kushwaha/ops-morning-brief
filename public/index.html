@@ -8,9 +8,10 @@
 </head>
 <body>
 <header>
-  <div>
+  <div class="titleBlock">
+    <p class="eyebrow">Service usage · last 30 days</p>
     <h1>Ops Morning Brief</h1>
-    <p class="sub" id="rangeLabel">Loading…</p>
+    <p class="sub" id="rangeLabel" aria-live="polite">Loading…</p>
   </div>
   <div class="filters" role="search">
     <label>Service
@@ -25,6 +26,8 @@
   </div>
 </header>
 
+<div id="loading" class="loading" hidden><span class="spinner" aria-hidden="true"></span> Loading…</div>
+
 <section id="attention" aria-live="polite"></section>
 
 <section class="kpis" id="kpis"></section>
@@ -35,12 +38,19 @@
 </section>
 
 <section class="panel">
-  <h2>Services <span class="hint">last 7 days of the selected range vs the 7 before</span></h2>
+  <h2>Services <span class="hint">last 7 days of the selected range vs the 7 before · click a column to sort</span></h2>
   <div class="tableWrap"><table id="health">
     <thead><tr>
-      <th>Service</th><th>Region</th><th>Requests</th><th>Error rate</th>
-      <th>Err rate, last 7d</th><th>Err rate, prior 7d</th>
-      <th>Mean daily p95</th><th>Cost</th><th>Status</th>
+      <th data-key="service"><button type="button">Service</button></th>
+      <th data-key="region"><button type="button">Region</button></th>
+      <th>Error-rate trend</th>
+      <th data-key="requests"><button type="button">Requests</button></th>
+      <th data-key="errorRate"><button type="button">Error rate</button></th>
+      <th data-key="last7"><button type="button">Err rate, last 7d</button></th>
+      <th data-key="prev7"><button type="button">Err rate, prior 7d</button></th>
+      <th data-key="avgP95Ms"><button type="button">Mean daily p95</button></th>
+      <th data-key="costUsd"><button type="button">Cost</button></th>
+      <th data-key="status"><button type="button">Status</button></th>
     </tr></thead>
     <tbody></tbody>
   </table></div>
