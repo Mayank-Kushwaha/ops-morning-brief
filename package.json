@@ -1,0 +1,11 @@
+{
+  "name": "ops-morning-brief",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ID8NXT take-home: operations dashboard over 30 days of imperfect service-usage data.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=18" }
+}
