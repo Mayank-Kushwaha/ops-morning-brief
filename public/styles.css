@@ -10,13 +10,13 @@ body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-seri
   background:radial-gradient(1100px 420px at 18% -120px,rgba(96,165,250,.13),transparent 60%),
              radial-gradient(900px 380px at 92% -140px,rgba(245,165,36,.08),transparent 60%),var(--bg);
   color:var(--text);padding:28px 24px 36px;max-width:1180px;margin-inline:auto}
-header{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:end;margin-bottom:18px}
+header{display:flex;flex-direction:column;gap:16px;margin-bottom:18px}
 .eyebrow{margin:0 0 2px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--info)}
 h1{margin:0;font-size:31px;line-height:1.15;letter-spacing:-.01em}
 h2{margin:0 0 12px;font-size:16px;letter-spacing:.01em}
 .sub,.hint{color:var(--muted);font-weight:400;font-size:13px}
 #rangeLabel{margin:4px 0 0}
-.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;background:var(--panel2);
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;width:100%;box-sizing:border-box;background:var(--panel2);
   border:1px solid var(--line-soft);border-radius:var(--radius);padding:12px 14px}
 .filters label{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:600;
   letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
@@ -107,3 +107,6 @@ code{color:var(--accent);font-size:.92em}
   .kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
   .card .value{font-size:24px}
 }
+
+.filters label:nth-child(2){flex:1 1 220px}
+.filters label:nth-child(2) input{width:100%;box-sizing:border-box}
