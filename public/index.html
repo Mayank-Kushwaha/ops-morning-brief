@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ops Morning Brief — Service Usage</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Ops Morning Brief</h1>
+    <p class="sub" id="rangeLabel">Loading…</p>
+  </div>
+  <div class="filters" role="search">
+    <label>Service
+      <select id="service"><option value="all">All services</option></select>
+    </label>
+    <label>Search
+      <input id="q" type="search" placeholder="service or region">
+    </label>
+    <label>From <input id="from" type="date"></label>
+    <label>To <input id="to" type="date"></label>
+    <button id="reset" type="button">Reset</button>
+  </div>
+</header>
+
+<section id="attention" aria-live="polite"></section>
+
+<section class="kpis" id="kpis"></section>
+
+<section class="panel">
+  <h2>Daily trend <span class="hint">requests (bars) and error rate (line); gaps are missing data, not zeros</span></h2>
+  <div id="chart"></div>
+</section>
+
+<section class="panel">
+  <h2>Services <span class="hint">last 7 days of the selected range vs the 7 before</span></h2>
+  <div class="tableWrap"><table id="health">
+    <thead><tr>
+      <th>Service</th><th>Region</th><th>Requests</th><th>Error rate</th>
+      <th>Err rate, last 7d</th><th>Err rate, prior 7d</th>
+      <th>Mean daily p95</th><th>Cost</th><th>Status</th>
+    </tr></thead>
+    <tbody></tbody>
+  </table></div>
+</section>
+
+<section class="panel" id="qualityPanel">
+  <h2>Data quality <span class="hint">what was repaired, quarantined, or is missing — nothing was silently cleaned</span></h2>
+  <div id="qualityStats"></div>
+  <ul id="qualityIssues"></ul>
+</section>
+
+<footer>
+  <p>Latency is the mean of daily p95 values (the feed carries no request-weighted latency).
+     Cost excludes rows flagged invalid below. API: <code>/api/summary</code>, <code>/api/meta</code>, <code>/api/rows</code>.</p>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>
